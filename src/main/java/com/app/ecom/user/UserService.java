@@ -1,8 +1,9 @@
 package com.app.ecom.user;
 
-import dto.AddressDTO;
-import dto.UserRequest;
-import dto.UserResponse;
+import com.app.ecom.repository.UserRepository;
+import com.app.ecom.dto.AddressDTO;
+import com.app.ecom.dto.UserRequest;
+import com.app.ecom.dto.UserResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

@@ -1,4 +1,4 @@
-package dto;
+package com.app.ecom.dto;
 
 import com.app.ecom.user.UserRole;
 import lombok.Data;

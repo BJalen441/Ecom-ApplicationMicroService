@@ -1,7 +1,8 @@
-package com.app.ecom.user;
+package com.app.ecom.controller;
 
-import dto.UserRequest;
-import dto.UserResponse;
+import com.app.ecom.user.UserService;
+import com.app.ecom.dto.UserRequest;
+import com.app.ecom.dto.UserResponse;
 import lombok.RequiredArgsConstructor;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;

@@ -1,4 +1,5 @@
-package com.app.ecom.user;
+package com.app.ecom.repository;
+import com.app.ecom.user.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 // Provides CRUD operations (save, findById, findAll, etc.) for User, backed by Spring Data JPA
 

@@ -17,7 +17,7 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/ecomdb
     username: postgres
-    password: DB7438
+    password: ${DB_PASSWORD}
 #    DB7438
   jpa:
     hibernate:

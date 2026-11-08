@@ -1,4 +1,4 @@
-package dto;
+package com.app.ecom.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
