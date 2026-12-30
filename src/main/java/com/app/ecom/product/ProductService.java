@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -32,10 +33,18 @@ public class ProductService {
     public ProductResponse fetchProduct(Long id) {
         return mapToProductResponse(findProductOrThrow(id));
     }
+
     public ProductResponse addProduct(ProductRequest request) {
         Product product = new Product();
         applyRequest(product, request);
         return mapToProductResponse(productRepository.save(product));
+    }
+//Converting an Entity to a DTO using a method reference
+    public List<ProductResponse> searchProducts(String keyword) {
+    return productRepository.searchProducts(keyword)
+            .stream()
+            .map(this::mapToProductResponse)
+            .collect(Collectors.toList());
     }
 
     public ProductResponse updateProduct(Long id, ProductRequest request) {
@@ -69,4 +78,15 @@ public class ProductService {
         response.setInStock(product.isInStock());
         return response;
     }
+
+    public boolean deleteProduct(Long id) {
+        Optional<Product> product = productRepository.findById(id);
+        if (product.isEmpty()) {
+            return false;
+        }
+        product.get().setActive(false);
+        productRepository.save(product.get());
+        return true;
+    }
+
 }
